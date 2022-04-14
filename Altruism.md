@@ -1,5 +1,3 @@
-# Altruism
-
 Doing good is what motivates Equalify.
 
 The project strives to be:
