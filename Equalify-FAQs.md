@@ -34,6 +34,30 @@ The "Ignore" button will ignore that alert every time a scan runs.
 
 The "Equalified" tab will display any alerts that you have successfully resolved.
 
+# How do I install Equalify?
+Any user can use Equalify now by signing up for [the Equalify service](at https://equalify.app/).
+
+If you would rather host your own version, your host must be configured with PHP version 8.1.1 or greater and MySQL version 5.7 or greater installed.
+
+Once your host is set up, download Equalify's [latest release](https://github.com/bbertucc/equalify/releases), then rename `sample-config.php` to `config.php`.
+
+`config.php` requires several updates within the file.
+
+First, you will need to configure your database. All the database information should be available from your host. Note: You will need to have access to the MySQL socket in order to run the scan.
+
+You should also configure the path to where PHP is installed on your host. That information is usually accessible via [phpinfo](https://www.php.net/manual/en/function.phpinfo.php).
+
+The final variable that's required is 'wave_key'. [Signup for the WAVE API](https://wave.webaim.org/api/) to get your WAVE key. WAVE currently gives you 100 free credits to try Equalify. NOTE: You do not need a WAVE key if you use at [the Equalify service](https://equalify.app/).
+
+Additional config items, like 'page_limit' and 'scan_timeout' are optional.
+
+## Troubleshooting Errors
+Once your `config.php` is set up, Equalify should run normally.
+
+Many installation errors occur when PHP 8.1.1 or greater is not installed. You should also make sure 'PHP_PATH' and 'DB_SOCKET' in config.php are pointed to the right path on your server.
+
+Users unfamiliar with running local PHP apps should use [the Equalify service](at https://equalify.app/).
+
 # Where can I get more help?
 
 Feel free to post bugs, feature requests, or questions to our repo's [Issues](https://github.com/bbertucc/equalify/issues) page.
