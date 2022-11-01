@@ -56,7 +56,7 @@ Once your `config.php` is set up, Equalify should run normally.
 
 Many installation errors occur when PHP 8.1.1 or greater is not installed. You should also make sure 'PHP_PATH' and 'DB_SOCKET' in config.php are pointed to the right path on your server.
 
-Users unfamiliar with running local PHP apps should use [the Equalify service](at https://equalify.app/).
+Users unfamiliar with running local PHP apps should use [the Equalify service](at https://equalify.app/). You can also follow instructions on how to set up a local environment with [ddev](https://ddev.com/), detailed in [comments by kreyen](https://github.com/bbertucc/equalify/issues/40#issuecomment-1256343020).
 
 # Where can I get more help?
 
