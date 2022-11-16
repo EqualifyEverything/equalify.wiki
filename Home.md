@@ -1,1 +1,1 @@
-Welcome to the equalify wiki!
+Welcome to Equalify's wiki!
