@@ -1,0 +1,2 @@
+# Axe Web Service "How-To"
+Equalify uses [axe-core](https://github.com/dequelabs/axe-core) to generate WCAG 2.1 compliance errors. This guide will show you how to set up your axe web service and integrate it with Equalify.
