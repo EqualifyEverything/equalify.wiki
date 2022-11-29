@@ -3,3 +3,13 @@ Equalify uses [axe-core](https://github.com/dequelabs/axe-core) to generate WCAG
 
 ## Requirements
 - SSL Certificate ([how to install](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-20-04)) is required for Guzzle to run.
+
+## Steps on Digital Ocean (and most Linux machines)
+Assuming you have setup a linux web server..
+1. [Install node and npm](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04).
+2. [Install selenium with Chrome web driver](https://tecadmin.net/setup-selenium-chromedriver-on-ubuntu/)
+3. [Install axe-cli](https://www.npmjs.com/package/@axe-core/cli).
+
+## Some steps to fix errors
+- axe-core kept saying that I had the wrong version of chromedriver installed. I had the correct version. I had to add the flag `--chromedriver-path /usr/bin/chromedriver` to the axe-core call.
+- axe-core had an error related to the chromedriver sanbox settings. I had to add `--chrome-options="no-sandbox` to the axe-core call.
