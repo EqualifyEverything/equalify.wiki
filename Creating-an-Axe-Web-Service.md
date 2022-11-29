@@ -9,6 +9,8 @@ Assuming you have setup a linux web server..
 1. [Install node and npm](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04).
 2. [Install selenium with Chrome web driver](https://tecadmin.net/setup-selenium-chromedriver-on-ubuntu/)
 3. [Install axe-cli](https://www.npmjs.com/package/@axe-core/cli).
+4. Add [axe-equalify](https://github.com/bbertucc/axe-equalify) wherever you want to run the web service.
+5. Run `[yourdomain]/?url=[yoururl]`, replacing `[yourdomain]` and `[yoururl]`. You should see an output of axe.
 
 ## Some steps to fix errors
 - axe-core kept saying that I had the wrong version of chromedriver installed. I had the correct version. I had to add the flag `--chromedriver-path /usr/bin/chromedriver` to the axe-core call.
