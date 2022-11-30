@@ -7,7 +7,7 @@ Equalify uses [axe-core](https://github.com/dequelabs/axe-core) to generate WCAG
 ## Steps on Digital Ocean (and most Linux machines)
 Assuming you have setup a linux web server..
 1. [Install node and npm](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04).
-2. [Install selenium with Chrome web driver](https://tecadmin.net/setup-selenium-chromedriver-on-ubuntu/)
+2. [Install Selenium and dependencies](https://towardsdatascience.com/how-to-setup-selenium-on-a-linux-vm-cd19ee47d922) - note: when installing chromdriver, you'll need to install the [latest version](https://chromedriver.chromium.org/downloads)
 3. [Install axe-cli](https://www.npmjs.com/package/@axe-core/cli).
 4. Add [axe-equalify](https://github.com/bbertucc/axe-equalify) wherever you want to run the web service.
 5. Run `[yourdomain]/?url=[yoururl]`, replacing `[yourdomain]` and `[yoururl]`. You should see an output of axe.
