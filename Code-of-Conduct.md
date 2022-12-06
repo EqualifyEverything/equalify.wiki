@@ -46,7 +46,7 @@ The Code of Conduct above details our standards for behavior in the Equalify com
 ## REPORTING GUIDELINES
 While all participants should adhere to this code of conduct, we recognize that sometimes people may have a bad day or be unaware of some of the code's guidelines. When that happens, you may reply to them and point out this code of conduct. Such messages may be in public or in private, whatever is most appropriate. However, regardless of whether the message is public, it should still adhere to the relevant parts of this code of conduct; in particular, it should not be abusive or disrespectful.
 
-Assume good faith; it is more likely that participants are unaware of their bad behavior than that they intentionally try to degrade the quality of the discussion. Should there be difficulties in dealing with the situation, you may confidently report your compliance issues to Blake Bertuccelli-Booth [@bbertucc](https://github.com/bbertucc/equalify) by emailing [blakebertuccelli@gmaill.com](mailto:blakebertuccelli@gmaill.com).
+Assume good faith; it is more likely that participants are unaware of their bad behavior than that they intentionally try to degrade the quality of the discussion. Should there be difficulties in dealing with the situation, you may confidently report your compliance issues to Blake Bertuccelli-Booth [@bbertucc](https://github.com/bbertucc/equalify) by emailing [blakebertuccelli@gmail.com](mailto:blakebertuccelli@gmail.com).
 
 ## NOTE
 Much of Equalify's code of conduct was borrowed from [Apache's Code of Conduct](https://www.apache.org/foundation/policies/conduct.html). We fully appreciate and hope that the contents of this document will evolve as the Equalify project grows.
