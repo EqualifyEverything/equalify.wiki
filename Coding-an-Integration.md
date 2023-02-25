@@ -1,9 +1,9 @@
 # Integrations
 Extend Equalify with integrations.
 
-You can always look at [existing integrations](https://github.com/bbertucc/equalify/tree/main/integrations) for inspiration.
+The best examples of integrations are available in  [/integrations](https://github.com/bbertucc/equalify/tree/main/integrations). Use those existing integrations for inspiration when building your own integration.
 
-## Anatomy of an integration
+## Anatomy of an Integration
 ```
 /my_integration
 - functions.php
@@ -27,12 +27,16 @@ Every file should include, at a very minimum, markup with a name and a short des
 ```
 
 ## Function Name Endings
-Equalify has reserved specific “Function Name Endings” (eg: `_fields`). Function Name Endings tell Equalify how to use a function. For instance, Equalify knows `my_integration_fields()` will define user input fields because the function includes `_fields()` at the end of the function name. Equalify also expects specific output from each function.
+Equalify has reserved specific “Function Name Endings” (eg: `_fields`). Function Name Endings tell Equalify how to use a function. For instance, Equalify knows `my_integration_fields()` will define user input fields because the function includes `_fields()` at the end of the function name. Equalify also expects specific output from each function. 
+
+Equalify will return an error if you use the same function name ending twice.
+
+Here is a complete list of function name endings:
 
 ### _fields()
 The `_fields` name ending is usually used to store unique data your integration uses. This is most often used for API keys. 
 
-If you add `_fields` to the end of end function, Equalify expects the following output:
+If you add `_fields` to the end of a function, Equalify expects the following output:
 
 ```
 array(
@@ -64,7 +68,21 @@ array(
 );
 ```
 
-### 
+### _tags()
+Tags filter alerts. You can define tags by adding `_tags` name ending to a function. 
+
+Any tags function must return an array with the following output for each tag:
+```
+array(
+  'slug' => '', // No special characters allowed!
+  'title' => '',
+  'category' => '', // This is how a tag is grouped.
+  'description' => ''
+)
+```
+
+### _request()
+Setup an API request every time the Equalify scan runs. Equalify expects 
 
 - Adding `_fields` to the end of a function can create fields that users input information into. IE: `my_integration_fields
 - `_tags`
