@@ -1,7 +1,7 @@
 # Integrations
 Extend Equalify with integrations.
 
-The best examples of integrations are available in  [/integrations](https://github.com/bbertucc/equalify/tree/main/integrations). Use those existing integrations for inspiration when building your own integration.
+The best examples of integrations are available in  [/integrations](https://github.com/bbertucc/equalify/tree/main/integrations). 
 
 ## Anatomy of an Integration
 ```
@@ -105,167 +105,32 @@ array(
 ```
 
 ### _scan_response(), _crawl_response(), and _sitemap_response()
-Response functions turn request data into alerts. Your response function must correspond with a request function. Example: To have a response function named `my_integration_scan_response()` you must have declared `myintegration_scan_request($ must have a request function with the same name as your response function for this named function to work properly. `_scan_response()` is 
+Response functions turn request data into alerts. Your response function must correspond with a request function. Example: To use `my_integration_scan_response()`, you must have declared `my_integration_scan_request($url)`.
 
-The output should use a `$data` variable, which will be the response from any `.._request()` function you created. **NOTE:
+The output should turn a `$data` variable into an array with alerts. All alerts must include the standard alert variables.
+
+Example:
 ```
+$data = array(
+  array(
+    'error' => 'Missing Alt text.',
+    'code'  => '<img src="demo.jpg"/>',
+    'section' => 'alt'
+  ),
+);
 
-```
+$alerts = array();
 
-## Coding an Integration
-
-Learn about integrations by coding your own integration.
-
-### 1. Create a folder and `functions.php`.
-Let's create a folder called `my_integration`. 
-
-Equalify uses the folder name to reference the integration. 
-
-In the folder, we'll add a `functions.php` file. 
-
-When the integration is activated, Equalify will run the code in `functions.php`.
-
-The file also requires the following markup:
-
-```
-<?php
-/**
- * Name: My Integration
- * Description: A very short description.
- */
-```
-
-### 2. Adding alerts.
-Equalify's alert process triggers any functions that end with the name `_alerts`.
-
-Every alert function must return an array with `source`, `url`, and `message` attributes.
-
-Here's a very basic alert function:
-```
-my_integration_alerts(){
-  return array(
-     array(
-       'source' => 'my_integration',
-       'url' => 'test.com',
-       'message' => 'This is only a test.'
-     ),
-     array(
-       'source' => 'my_integration',
-       'url' => 'test2.com',
-       'message' => 'This is another test.'
-     )
-  )
-}
-```
-Now, if you run Equalify's scan you should see those two test integrations.
-
-Equalify also allows you to use variables from its scan: `$response_body`, which is a response from when Equalify pings any URL web service in your integration, and `$page_url`, which is the url of the page being scanned when your integration is pinging.
-
-Let's use `$page_url` to make our alerts more dynamic:
-```
-my_integration_alerts($page_url){
-  return array(
-     array(
-       'source' => 'my_integration',
-       'url' => $page_url,
-       'message' => 'This is only a test.'
-     ),
-     array(
-       'source' => 'my_integration',
-       'url' => $page_url,
-       'message' => 'This is another test.'
-     )
-  )
-}
-```
-Now, when we run the scan, we should see the url of whatever page is being scanned reported.
-
-### 3. Pinging a web service.
-You can ping a web service with your integration by adding a function that ends with `_urls`. Again you can pass our global variables through the function to push information from the scan.
-
-For instance, let's ping the WAVE web service. We'll use the `$page_url` being scanned:
-```
-function wave_urls($page_url) {
-    return 'https://wave.webaim.org/api/request?key='.DataAccess::get_meta_value('wave_key').'&url='.$page_url.'&reporttype=4';
-}
-```
-That function also introduces another global Equalify function, `DataAccess::get_meta_value()`. Integrations can use any functions from the [db model](https://github.com/bbertucc/equalify/blob/main/models/db.php).
-
-Once we've pinged our web service, we can use any response with the `$response_body` variable. 
-
-Checkout how we've created a loop from the WAVE response body in our [WAVE integration](https://github.com/bbertucc/equalify/blob/main/integrations/wave/functions.php).
-
-### 4. Creating Custom Tags
-Integrations can create custom tags that users can filter with. You can register a function that creates new tags by adding `_tags` to a function's name in your `functions.php`. 
-
-In our [WAVE integration](https://github.com/bbertucc/equalify/blob/main/integrations/wave/functions.php), for instance, we're creating tags that are defined in a JSON file.
-
-Tag functions must return an array with `slug`, `title`, `category`, and `description` for each tag.
-
-Here's a very basic tag function example:
-```
-function my_integration_tags(){
-  return array(
+foreach ($data as $datum){
+ $alert =
     array(
-      'slug' => 'test',
-      'title' => 'test title',
-      'category' => 'test',
-      'description' => 'this is a test'
+      'source' => 'my_integration', // Use integration slug in string.
+      'url'    => $page_url,
+      'message' => $datum['error'],
+      'more_info' => $datum[,
+      'tags'      => array($datum['section'])
     )
-  )
+  );
+  $alerts[] = $alert;
 }
 ```
-Note: `category` is the title that will group multiple tags when a user is creating a new report.
-
-### 5. Integration Settings Page
-Sometimes an integration needs custom settings.
-
-For instance, [WAVE](https://github.com/bbertucc/equalify/blob/main/integrations/wave/functions.php) needs a setting where users can add an API key.
-
-You can create your settings fields by adding `_fields` to a function's name.
-
-The function will need to return DB values where you want the fields to save (we recommend you save to the meta table) and the type of fields you want on a settings page.
-
-Here's an example that adds a text setting field:
-```
-function my_integration_fields(){
-
-    $fields = array(
-        
-        // These fields are added to the database.
-        'db' => [
-
-                // Meta values.
-                'meta' => [
-                    array(
-                        'name'     => 'sample_field',
-                        'value'     => '',
-                    )
-                ]
-            
-        ],
-
-        // These fields are HTML fields on the settings view.
-        'settings' => [
-
-            // Meta settings.
-            'meta' => [
-                array(
-                    'name'     => 'sample_field',
-                    'label'    => 'Sample field',
-                    'type'     => 'text',
-                )
-            ]
-
-        ]
-
-    );
-
-    // Return fields
-    return $fields;
-
-}
-```
-
-### 6. Activate Integration and Add Logo
-With your integration coded, all you are left to do is add a logo and activate the integration. Logos must be named `logo.jpg`. We recommend you the logo is sized to 426px × 240px.
