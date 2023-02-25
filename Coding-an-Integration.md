@@ -52,6 +52,8 @@ array(
       )
     ]
 
+  ]
+
   // These fields are HTML fields on the settings view.
   'settings' => [
 
@@ -63,6 +65,7 @@ array(
          'type'     => 'text' // HTML field type
        )
      ]
+
   ]
 
 );
