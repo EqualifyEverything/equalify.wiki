@@ -3,15 +3,16 @@ Extend Equalify with integrations.
 
 You can always look at [existing integrations](https://github.com/bbertucc/equalify/tree/main/integrations) for inspiration.
 
-## Key Concepts
-With an integration, you can include functions that hook into Equalify’s core system.
-
-### Anatomy of an integration
+## Anatomy of an integration
 ```
 /my_integration
 - functions.php
 - logo.jpg
 ```
+An integration is comprised of a folder with a name that contains no special characters or spaces (example: `my_integration`). Equalify will use the folder name to reference the integration. You must also include a `functions.php` file and a `logo.jpg` file.
+
+### logo.jpg
+Logo files must be jpegs. Recommended size: 426px by 240px.
 
 ### functions.php
 `functions.php` is where Equalify reads the unique features of your integration. 
@@ -25,15 +26,45 @@ Every file should include, at a very minimum, markup with a name and a short des
  */
 ```
 
-### logo.jpg
+## Function Name Endings
+Equalify has reserved specific “Function Name Endings” (eg: `_fields`). Function Name Endings tell Equalify how to use a function. For instance, Equalify knows `my_integration_fields()` will define user input fields because the function includes `_fields()` at the end of the function name. Equalify also expects specific output from each function.
 
+### _fields()
+The `_fields` name ending is usually used to store unique data your integration uses. This is most often used for API keys. 
 
-### Function Name Endings
-Equalify has specific “Function Name Endings” (eg: `_fields`). Function Name Endings tell Equalify how to use a function. For instance, Equalify knows `my_integration_fields()` will define user input fields because the function includes `_fields()` at the end of the function name. (For more information on the values that make functions do specific tasks, checkout [Function Name Endings](#function_name_endings).)
+If you add `_fields` to the end of end function, Equalify expects the following output:
 
-If you use any of the reserved values, the function will need to output information in a format that 
+```
+array(
 
+  // These fields are added to the database.
+  'db' => [
 
+    // Meta values.
+    'meta' => [
+      array(
+        'name'  => '',
+        'value' => ''
+      )
+    ]
+
+  // These fields are HTML fields on the settings view.
+  'settings' => [
+
+    // Meta settings.
+    'meta' => [
+       array(
+         'name'     => '',
+         'label'    => '',
+         'type'     => 'text' // HTML field type
+       )
+     ]
+  ]
+
+);
+```
+
+### 
 
 - Adding `_fields` to the end of a function can create fields that users input information into. IE: `my_integration_fields
 - `_tags`
