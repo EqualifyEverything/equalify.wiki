@@ -1,11 +1,49 @@
 # Integrations
-Integrations process URLs that Equalify scans. Integrations will take the URL and then can return data to Equalify.
+Extend Equalify with integrations.
 
 You can always look at [existing integrations](https://github.com/bbertucc/equalify/tree/main/integrations) for inspiration.
 
-## Step-by-Step Process
+## Key Concepts
+With an integration, you can include functions that hook into Equalify’s core system.
 
-This section will walk you through setting up your own integrations.
+### Anatomy of an integration
+```
+/my_integration
+- functions.php
+- logo.jpg
+```
+
+### functions.php
+`functions.php` is where Equalify reads the unique features of your integration. 
+
+Every file should include, at a very minimum, markup with a name and a short description of the integration:
+```
+<?php
+/**
+ * Name: WAVE
+ * Description: Links to WCAG 2.1 page reports.
+ */
+```
+
+### logo.jpg
+
+
+### Function Name Endings
+Equalify has specific “Function Name Endings” (eg: `_fields`). Function Name Endings tell Equalify how to use a function. For instance, Equalify knows `my_integration_fields()` will define user input fields because the function includes `_fields()` at the end of the function name. (For more information on the values that make functions do specific tasks, checkout [Function Name Endings](#function_name_endings).)
+
+If you use any of the reserved values, the function will need to output information in a format that 
+
+
+
+- Adding `_fields` to the end of a function can create fields that users input information into. IE: `my_integration_fields
+- `_tags`
+
+For instance, appending `_fields` to a function name will 
+
+
+## Coding an Integration
+
+Learn about integrations by coding your own integration.
 
 ### 1. Create a folder and `functions.php`.
 Let's create a folder called `my_integration`. 
