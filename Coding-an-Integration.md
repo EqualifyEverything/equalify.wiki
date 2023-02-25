@@ -68,6 +68,8 @@ array(
 );
 ```
 
+Get the value of any field you create using `DataAccess::get_meta_value('field_name');`, replacing `field_id` with the name you created.
+
 ### _tags()
 Tags filter alerts. You can define tags by adding `_tags` name ending to a function. 
 
@@ -81,14 +83,34 @@ array(
 )
 ```
 
-### _request()
-Setup an API request every time the Equalify scan runs. Equalify expects 
+### _scan_request($url),  _crawl_request($url), and _sitemap_request($url)
+These function name endings can tell Equalify to ping an API: `_scan_request($url)`, `_crawl_request($url)`, and `_sitemap_request($url)`. They all require a page URL into the function. 
 
-- Adding `_fields` to the end of a function can create fields that users input information into. IE: `my_integration_fields
-- `_tags`
+Any function using those name endings should also include the output in the following format:
 
-For instance, appending `_fields` to a function name will 
+```
+array(
+  'method' => '', // 'POST' or 'GET' are supported.
+  'uri'  => '',
+  'headers' => [
+    'Content-Type' => '', // e.g.- 'application/json'
+    'Authorization' => '' // optional.
+  ],
+  'body' => [
 
+    // Add any body content to pass to uri.
+
+  ]
+)
+```
+
+### _scan_response(), _crawl_response(), and _sitemap_response()
+Response functions turn request data into alerts. Your response function must correspond with a request function. Example: To have a response function named `my_integration_scan_response()` you must have declared `myintegration_scan_request($ must have a request function with the same name as your response function for this named function to work properly. `_scan_response()` is 
+
+The output should use a `$data` variable, which will be the response from any `.._request()` function you created. **NOTE:
+```
+
+```
 
 ## Coding an Integration
 
