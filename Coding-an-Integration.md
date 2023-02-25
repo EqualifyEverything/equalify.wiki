@@ -9,7 +9,7 @@ The best examples of integrations are available in  [/integrations](https://gith
 - functions.php
 - logo.jpg
 ```
-An integration is comprised of a folder with a name that contains no special characters or spaces (example: `my_integration`). Equalify will use the folder name to reference the integration. You must also include a `functions.php` file and a `logo.jpg` file.
+An integration is comprised of a folder with a name that contains no special characters or spaces (example: `my_integration`). The folder name becomes the integration slug, used by Equalify elsewhere. You must also include a `functions.php` file and a `logo.jpg` file.
 
 ### logo.jpg
 Logo files must be jpegs. Recommended size: 426px by 240px.
@@ -21,8 +21,8 @@ Every file should include, at a very minimum, markup with a name and a short des
 ```
 <?php
 /**
- * Name: WAVE
- * Description: Links to WCAG 2.1 page reports.
+ * Name: My Integration
+ * Description: A sample integration, short and sweet.
  */
 ```
 
