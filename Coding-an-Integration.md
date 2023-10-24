@@ -33,46 +33,6 @@ Equalify will return an error if you use the same function name ending twice.
 
 Here is a complete list of function name endings:
 
-### _fields()
-The `_fields` name ending is usually used to store unique data your integration uses. This is most often used for API keys. 
-
-If you add `_fields` to the end of a function, Equalify expects the following output:
-
-```
-array(
-
-  // These fields are added to the database.
-  'db' => [
-
-    // Meta values.
-    'meta' => [
-      array(
-        'name'  => '',
-        'value' => ''
-      )
-    ]
-
-  ]
-
-  // These fields are HTML fields on the settings view.
-  'settings' => [
-
-    // Meta settings.
-    'meta' => [
-       array(
-         'name'     => '',
-         'label'    => '',
-         'type'     => 'text' // HTML field type
-       )
-     ]
-
-  ]
-
-);
-```
-
-Get the value of any field you create using `DataAccess::get_meta_value('field_name');`, replacing `field_id` with the name you created.
-
 ### _tags()
 Tags filter alerts. You can define tags by adding `_tags` name ending to a function. 
 
